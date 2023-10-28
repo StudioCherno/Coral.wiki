@@ -1,0 +1,1 @@
+Welcome to the Coral wiki! Here you'll be able to find examples on how to use Coral as well as documentation for the C++ and C# API.
