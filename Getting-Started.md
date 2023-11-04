@@ -49,3 +49,20 @@ void ExceptionCallback(std::string message)
 hostSettings.MessageCallback = CoralMessageCallback;
 hostSettings.ExceptionCallback = ExceptionCallback;
 ```
+
+We'd of course want to shutdown the .NET Runtime once we're done with it, this is easily achieved by simply calling `coralInstance.Shutdown();`
+
+## Loading Assemblies
+Assembly loading in .NET Core is done through [Assembly Load Contexts](https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/understanding-assemblyloadcontext), with Coral I decided to mimic this in C++ code, meaning we load assemblies *into* an Assembly Load Context (or ALC).
+For unloading we are required to unload the *entire* ALC, meaning we might be potentially unloading multiple assemblies all in one go.
+
+To create an ALC and load assemblies into it we have this code:
+```cpp
+auto alc = coralInstance.CreateAssemblyLoadContext("MyALC");
+auto& assembly = alc.LoadAssembly("my/path/to/my/assembly.dll");
+
+// Unloading
+coralInstance.UnloadAssemblyLoadContext(alc);
+```
+
+When we create our ALC we are required to give it a name, this is just for debugging purposes, the name can be anything you like.
