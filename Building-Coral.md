@@ -3,6 +3,12 @@ Coral is written in C++ 20, but *should* work with projects that are using C++17
 ## Build System
 Coral uses the [Premake](https://premake.github.io/) build system by default, and currently it's the only officially supported build system. These build instructions are written under the assumption that you use Premake as well.
 
+## Supported Compilers
+Coral has been tested on these compilers:
+* MSVC / CL (Visual Studio 2022)
+* Clang 14+
+* GCC 11.4+
+
 ## Building
 ### Windows
 Building Coral as a standalone library is fairly simple.
@@ -22,4 +28,3 @@ Building Coral as a standalone library is fairly simple.
 1. Run `dotnet build CoralManaged.sln` in the root folder of the repository
 
 **NOTE:** These instructions *may* change in the future! If you're struggling to build Coral in the future please refer back to this guide!
-
